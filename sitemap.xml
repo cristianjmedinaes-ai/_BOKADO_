@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cambia TU-DOMINIO.com por tu direccion real (en GitHub Pages: https://usuario.github.io/repositorio/) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://TU-DOMINIO.com/index.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/nosotros.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/ubicaciones.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/hablemos.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/terminos.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/privacidad.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/cookies.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/almuerzoydesayunos.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/comidadelmar.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/comidallanera.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/comidamexicana.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/comidasrapidas.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/experienciasnuevas.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/polloasado.html</loc></url>
+  <url><loc>https://TU-DOMINIO.com/paginas/categorias/postreriaypasteleria.html</loc></url>
+</urlset>

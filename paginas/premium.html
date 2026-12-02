@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Premium - BOKADO</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Panel Premium para restaurantes aliados de BOKADO. Guía gastronómica de Yopal, Casanare: restaurantes, cartas, ubicaciones y opiniones.">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+</head>
+<body>
+    <header id="mainHeader">
+        <a href="../index.html" class="logo">BOKADO<span>PANEL PREMIUM</span></a>
+        <nav class="nav-menu">
+            <a href="../index.html">Inicio</a>
+            <div class="auth-menu-container" id="authMenuContainer"><a href="#" id="btnOpenLogin" class="btn-auth btn-login">Iniciar Sesión</a></div>
+            <div class="user-logged-container" id="userLoggedContainer" style="display:none"><span id="userEmailDisplay" class="user-email-text"></span><button type="button" id="btnLogout" class="btn-auth btn-logout">Cerrar Sesión</button></div>
+        </nav>
+    </header>
+
+    <main class="pp-wrap">
+        <h1>Panel Premium</h1>
+        <p class="sub" id="ppWho">Publica promociones que se muestran bajo el hero del inicio y en la categoría que elijas.</p>
+
+        <div id="ppLock" class="review-box" style="display:none"><div class="login-lock"><p>Esta sección es solo para cuentas Premium.</p><button type="button" id="ppLogin">Entrar con mi cuenta Premium</button></div></div>
+
+        <div id="ppApp" style="display:none">
+            <form id="ppForm" class="review-box">
+                <div class="pp-grid">
+                    <div class="form-group"><label for="pTitulo">Título (máx. 60)</label><input id="pTitulo" class="form-control" maxlength="60" required></div>
+                    <div class="form-group"><label for="pCat">¿Dónde se muestra?</label>
+                        <select id="pCat" class="form-control"><option value="todas">Inicio y todas las categorías</option><option value="comidallanera">Comida Llanera</option><option value="comidadelmar">Mar y Río</option><option value="almuerzoydesayunos">Desayunos y Almuerzos</option><option value="comidasrapidas">Comidas Rápidas</option><option value="polloasado">Pollo Asado &amp; Broaster</option><option value="comidamexicana">Mexicana</option><option value="postreriaypasteleria">Postrería y Pastelería</option><option value="experienciasnuevas">Nuevas Experiencias</option></select></div>
+                </div>
+                <div class="form-group"><label for="pTexto">Descripción (máx. 200)</label><textarea id="pTexto" class="form-control" maxlength="200" style="min-height:80px"></textarea></div>
+                <div class="pp-grid">
+                    <div class="form-group"><label for="pImg">Imagen (enlace https:// o ruta img/...)</label><input id="pImg" class="form-control" placeholder="img/promos/mi-promo.jpg" required></div>
+                    <div class="form-group"><label for="pLink">Enlace al hacer clic (opcional)</label><input id="pLink" class="form-control" placeholder="https://wa.me/57..."></div>
+                </div>
+                <div class="form-group" style="max-width:260px"><label for="pHasta">Vigente hasta</label><input id="pHasta" type="date" class="form-control" required></div>
+                <button class="btn-submit" type="submit" style="width:auto">Publicar promoción</button>
+                <div class="pp-msg" id="ppMsg"></div>
+            </form>
+            <h2 style="font-size:1.3rem;margin:26px 0 12px">Mis promociones</h2>
+            <div id="ppList"></div>
+        </div>
+    </main>
+
+    <footer class="main-footer"><div class="footer-container"><p class="footer-brand">BOKADO Yopal &copy; 2026 — Todos los derechos reservados</p><div class="footer-credits"><span>Desarrollado por:</span> <strong>Cristian Medina</strong> & <strong>Andres Vargas</strong></div></div></footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/core/ruta.js"></script>
+    <script src="../js/core/api.js"></script>
+    <script src="../js/core/auth.js"></script>
+    <script>
+    (function () {
+        const $ = id => document.getElementById(id), api = (p, o) => window.bokadoApi(p, o);
+        $('pHasta').min = new Date().toISOString().slice(0, 10);
+        $('ppLogin').onclick = () => bokadoOpenAuth('premium');
+        async function list() {
+            const box = $('ppList'); box.innerHTML = '';
+            let items = []; try { items = await api('/api/mis-anuncios'); } catch (e) { box.textContent = e.message; return; }
+            if (!items.length) { box.innerHTML = '<p class="no-comments-msg">Aún no has publicado promociones.</p>'; return; }
+            items.forEach(a => {
+                const el = document.createElement('div'); el.className = 'pp-item';
+                el.innerHTML = '<span class="thumb"></span><div><b></b><br><small></small></div><button type="button">Eliminar</button>';
+                el.querySelector('.thumb').style.setProperty('--img', 'url("' + a.imagen.replace(/["\\]/g, '') + '")');
+                el.querySelector('b').textContent = a.titulo; el.querySelector('small').textContent = 'Hasta ' + a.hasta + ' · ' + a.categoria;
+                el.querySelector('button').onclick = async () => { if (confirm('¿Eliminar esta promoción?')) { await api('/api/anuncios/' + a.id, { method: 'DELETE' }); list(); } };
+                box.appendChild(el);
+            });
+        }
+        window.addEventListener('bokado:auth', e => {
+            const u = e.detail, ok = u && u.role === 'premium';
+            $('ppApp').style.display = ok ? '' : 'none'; $('ppLock').style.display = ok ? 'none' : '';
+            if (ok) { $('ppWho').textContent = 'Sesión de ' + u.nombre + '. Tus promociones se muestran bajo el hero del inicio y en la categoría que elijas.'; list(); }
+        });
+        $('ppForm').addEventListener('submit', async e => {
+            e.preventDefault(); const m = $('ppMsg'); m.className = 'pp-msg'; m.textContent = '';
+            try {
+                await api('/api/anuncios', { method: 'POST', body: { titulo: $('pTitulo').value, texto: $('pTexto').value, imagen: $('pImg').value, enlace: $('pLink').value, categoria: $('pCat').value, hasta: $('pHasta').value } });
+                m.className = 'pp-msg ok'; m.textContent = '¡Promoción publicada!'; e.target.reset(); list();
+            } catch (err) { m.textContent = err.message; }
+        });
+    })();
+    </script>
+    <script src="../js/core/site.js"></script>
+</body>
+</html>

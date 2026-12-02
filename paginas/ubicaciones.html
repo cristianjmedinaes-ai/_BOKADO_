@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicaciones de restaurantes en Yopal - BOKADO</title>
+    <meta name="description" content="Direcciones, mapa y calificación de Google de los restaurantes de Yopal, Casanare. Busca por nombre, zona o tipo de comida.">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header id="mainHeader">
+        <a href="../index.html" class="logo">
+            BOKADO
+            <span>UBICACIONES</span>
+        </a>
+        <nav class="nav-menu">
+            <a href="../index.html">Inicio</a>
+            <a href="../paginas/nosotros.html">Nosotros</a>
+            <a href="../paginas/ubicaciones.html" class="active">Ubicaciones</a>
+            <a href="../paginas/hablemos.html">Hablemos</a>
+
+            <div class="auth-menu-container" id="authMenuContainer">
+                <a href="#" id="btnOpenLogin" class="btn-auth btn-login">Iniciar Sesión</a>
+                <a href="#" id="btnOpenRegister" class="btn-auth btn-register">Registrarse</a>
+            </div>
+            <div class="user-logged-container" id="userLoggedContainer" style="display: none;">
+                <span id="userEmailDisplay" class="user-email-text">usuario@correo.com</span>
+                <button type="button" id="btnLogout" class="btn-auth btn-logout">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-experiencias">
+        <h1>Ubicaciones de Restaurantes</h1>
+        <p>Encuentra la dirección, el mapa y la calificación de Google de los restaurantes de Yopal.</p>
+    </section>
+
+    <main class="ub-wrap" id="contenido">
+        <section class="ub-map" aria-label="Mapa">
+            <div class="ub-map-box" id="mapBox"></div>
+            <div class="ub-map-side">
+                <h2>Mapa de Yopal</h2>
+                <p id="mapLabel">Elige un restaurante de la lista y pulsa <b>“Ubicar en el mapa”</b>.</p>
+                <p class="ub-note">Las calificaciones son las de Google Maps y pueden cambiar. Si un restaurante aún no tiene la dirección confirmada, el botón de Maps te lleva a su ficha oficial.</p>
+            </div>
+        </section>
+
+        <section class="ub-tools" aria-label="Buscador">
+            <input type="search" id="ubQ" class="search-input" placeholder="Buscar por nombre, dirección o tipo de comida…" aria-label="Buscar restaurantes">
+            <select id="ubCat" aria-label="Categoría"></select>
+            <select id="ubZona" aria-label="Zona"></select>
+            <select id="ubOrd" aria-label="Ordenar"><option value="az">Orden A–Z</option><option value="rating">Mejor calificados</option><option value="dir">Con dirección primero</option></select>
+        </section>
+        <p class="ub-count" id="ubCount" aria-live="polite"></p>
+        <div id="ubList"></div>
+        <div class="no-results" id="ubEmpty" style="display:none"><p>No encontramos restaurantes con esa búsqueda.</p></div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/core/ruta.js"></script>
+    <script src="../js/core/api.js"></script>
+    <script src="../js/datos/restaurantes.js"></script>
+    <script src="../js/core/auth.js"></script>
+    <script src="../js/core/app.js"></script>
+    <script src="../js/core/site.js"></script>
+    <script src="../js/paginas/ubicaciones.js"></script>
+</body>
+</html>

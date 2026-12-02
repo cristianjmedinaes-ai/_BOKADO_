@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /paginas/premium.html
+Disallow: /server/
+
+# Cambia TU-DOMINIO.com por tu direccion real al publicar
+Sitemap: https://TU-DOMINIO.com/sitemap.xml

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOKADO - Guía Gastronómica de Yopal</title>
+    <meta name="description" content="BOKADO es la guía gastronómica de Yopal, Casanare: restaurantes por categoría, cartas con precios, ubicaciones y opiniones reales.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BOKADO - Guía Gastronómica de Yopal">
+    <meta property="og:description" content="Restaurantes, cartas, ubicaciones y opiniones reales de Yopal, Casanare.">
+    <meta property="og:locale" content="es_CO">
+    <meta name="theme-color" content="#2b1a10">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BOKADO","description":"Guía gastronómica de Yopal, Casanare","inLanguage":"es-CO","sameAs":["https://www.instagram.com/_bokadoyopal_","https://www.facebook.com/1BokadoYopal1"]}</script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script>if(!sessionStorage.getItem("bk_splash"))document.documentElement.classList.add("first");</script>
+</head>
+<body>
+
+    <!-- Capa Oscura de Fondo -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <!-- Encabezado Principal -->
+    <header id="mainHeader">
+        <a href="index.html" class="logo">
+            BOKADO
+            <span>YOPAL, CASANARE</span>
+        </a>
+
+        <!-- Botón de Icono a la derecha -->
+        <button type="button" id="openMenuBtn" class="menu-toggle-btn" aria-label="Abrir menú">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24">
+                <circle cx="4" cy="5" r="2"/>
+                <rect x="9" y="3.5" width="13" height="3" rx="1.5"/>
+                <circle cx="4" cy="12" r="2"/>
+                <rect x="9" y="10.5" width="13" height="3" rx="1.5"/>
+                <circle cx="4" cy="19" r="2"/>
+                <rect x="9" y="17.5" width="13" height="3" rx="1.5"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Menú Lateral Desplegable -->
+    <aside id="navDrawer" class="nav-menu-drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">MENÚ BOKADO</span>
+            <button type="button" id="closeMenuBtn" class="btn-close-drawer" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <nav class="drawer-links">
+            <a href="index.html" class="active">Inicio</a>
+            <a href="paginas/nosotros.html">Nosotros</a>
+            <a href="paginas/ubicaciones.html">Ubicaciones</a>
+            <a href="paginas/hablemos.html">Hablemos</a>
+
+            <!-- Zona de Autenticación -->
+            <div class="auth-menu-container" id="authMenuContainer">
+                <hr class="drawer-divider">
+                <a href="#" id="btnOpenLogin" class="btn-auth btn-login">Iniciar Sesión</a>
+                <a href="#" id="btnOpenRegister" class="btn-auth btn-register">Registrarse</a>
+            </div>
+
+            <!-- Zona de Sesión Activa -->
+            <div class="user-logged-container" id="userLoggedContainer" style="display: none;">
+                <hr class="drawer-divider">
+                <span id="userEmailDisplay" class="user-email-text">usuario@correo.com</span>
+                <button type="button" id="btnLogout" class="btn-auth btn-logout">Cerrar Sesión</button>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Hero / Buscador -->
+    <section class="hero hero-diag">
+        <div class="hd-stage">
+            <div class="hd-text">
+                <h1><span style="--i:0">Descubre la</span><span style="--i:1">Gastronomía</span><span style="--i:2">de Yopal</span></h1>
+                <p>Encuentra los mejores restaurantes, antojos y rincones gastronómicos del llano.</p>
+            </div>
+            <div class="hd-stripe"></div>
+            <div class="hd-video" aria-hidden="true"><div class="hd-ring" id="hdRing"><div class="hd-face" style="--i:0;--img:url('../img/hero/hero1.jpg')"></div><div class="hd-face" style="--i:1;--img:url('../img/hero/hero2.jpg')"></div><div class="hd-face" style="--i:2;--img:url('../img/hero/hero3.jpg')"></div><div class="hd-face" style="--i:3;--img:url('../img/hero/hero4.jpg')"></div><div class="hd-face" style="--i:4;--img:url('../img/hero/hero5.jpg')"></div></div></div>
+            <div class="hd-dots" id="hdDots"></div>
+        </div>
+        <div class="search-box">
+            <input 
+                type="search" 
+                id="searchInput"
+                class="search-input" 
+                placeholder="¿Qué se te antoja hoy en Yopal? Ej. Mamona, Hamburguesa..." 
+            >
+            <button type="button" class="search-btn" id="searchBtn">Buscar</button>
+        </div>
+    </section>
+
+    <div class="page-body">
+    <!-- Laterales (pantallas anchas): rectángulo "PROMO DE HOY" que baja al hacer scroll. Lo llena home.js con las promociones Premium -->
+    <aside class="promo-rail left"><div class="promo-side" data-side="0"></div></aside>
+    <aside class="promo-rail right"><div class="promo-side" data-side="1"></div></aside>
+
+    <section id="promos" class="promos" hidden></section>
+
+    <!-- Categorías -->
+    <main class="categories-container" id="contenido">
+        <h2 class="section-title">Explora por categorías en Yopal</h2>
+        <p class="section-subtitle">Selecciona el tipo de comida o experiencia gastronómica que buscas hoy.</p>
+
+        <div class="acc-wrap" id="categoriesGrid">
+<div class="acc-row"><a href="paginas/categorias/comidallanera.html" class="card" style="--img:url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Comida Llanera</h3><div class="acc-info"><span class="card-badge">Tradición</span><p class="card-subtext">Mamona, carne a la llanera, tungos y hayacas en asaderos y parrillas de Yopal.</p><ul class="acc-chips"><li>Mamona</li><li>Carne a la llanera</li><li>Tungos</li><li>Hayacas</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/comidadelmar.html" class="card" style="--img:url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Comida del Mar y Río</h3><div class="acc-info"><span class="card-badge">Especialidades</span><p class="card-subtext">Ceviches, pescado frito, mojarra, cazuelas y mariscos.</p><ul class="acc-chips"><li>Ceviches</li><li>Mojarra</li><li>Mariscos</li><li>Pescado</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/almuerzoydesayunos.html" class="card" style="--img:url('https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Desayunos y Almuerzos</h3><div class="acc-info"><span class="card-badge">Día a día</span><p class="card-subtext">Caldos, sopas, ejecutivos y platos del día para cualquier hora.</p><ul class="acc-chips"><li>Caldos</li><li>Sopas</li><li>Almuerzos</li><li>Desayunos</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/comidasrapidas.html" class="card" style="--img:url('https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Comidas Rápidas</h3><div class="acc-info"><span class="card-badge">Antojos</span><p class="card-subtext">Hamburguesas, pizzas, perros calientes y salchipapas.</p><ul class="acc-chips"><li>Hamburguesas</li><li>Pizza</li><li>Perros</li><li>Salchipapas</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a></div>
+<div class="acc-row"><a href="paginas/categorias/polloasado.html" class="card" style="--img:url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Pollo Asado & Broaster</h3><div class="acc-info"><span class="card-badge">A la brasa</span><p class="card-subtext">Pollo asado a la brasa y pollo broaster con papas y arepa.</p><ul class="acc-chips"><li>Pollo asado</li><li>Broaster</li><li>Alitas</li><li>Arepa</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/comidamexicana.html" class="card" style="--img:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Comida Mexicana</h3><div class="acc-info"><span class="card-badge">Internacional</span><p class="card-subtext">Tacos, burritos, quesadillas y nachos al estilo mexicano.</p><ul class="acc-chips"><li>Tacos</li><li>Burritos</li><li>Quesadillas</li><li>Nachos</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/postreriaypasteleria.html" class="card" style="--img:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Postrería y Pastelería</h3><div class="acc-info"><span class="card-badge">Café y dulces</span><p class="card-subtext">Panaderías, tortas, postres, cupcakes y café especial.</p><ul class="acc-chips"><li>Tortas</li><li>Postres</li><li>Cupcakes</li><li>Café</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a><a href="paginas/categorias/experienciasnuevas.html" class="card" style="--img:url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80')"><h3 class="card-title">Nuevas Experiencias</h3><div class="acc-info"><span class="card-badge">Descubre</span><p class="card-subtext">Sushi, cocina japonesa, china, italiana, peruana y gastrobares.</p><ul class="acc-chips"><li>Sushi</li><li>Japonesa</li><li>Italiana</li><li>Peruana</li></ul><span class="acc-btn">Ver restaurantes →</span></div></a></div>
+
+            <div id="noResults" class="no-results">
+                <p>No se encontraron categorías asociadas a tu búsqueda.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Cifras -->
+    <section class="home-sec stats-band" id="stats" aria-label="BOKADO en cifras">
+        <div class="stat"><b data-count="restaurantes">0</b><span>restaurantes en la guía</span></div>
+        <div class="stat"><b data-count="categorias">0</b><span>categorías de comida</span></div>
+        <div class="stat"><b data-count="direcciones">0</b><span>direcciones verificadas</span></div>
+        <div class="stat"><b>100%</b><span>gratis para comensales</span></div>
+    </section>
+
+    <!-- Sugerencias del día -->
+    <section class="home-sec" id="hoy">
+        <h2 class="section-title">¿Qué se te antoja hoy?</h2>
+        <p class="section-subtitle">Cuatro ideas para hoy, de categorías distintas. Cambian cada día.</p>
+        <div class="pick-grid" id="pickGrid"></div>
+        <p class="pick-more"><button type="button" class="acc-btn" id="surprise">🎲 Sorpréndeme</button></p>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="home-sec" id="como">
+        <h2 class="section-title">Así funciona BOKADO</h2>
+        <div class="steps-row">
+            <article class="step"><span class="step-n">1</span><h3>Explora</h3><p>Elige una categoría o usa el buscador: mamona, sushi, pizza, tortas…</p></article>
+            <article class="step"><span class="step-n">2</span><h3>Mira la carta</h3><p>Cada restaurante tiene su carta con platos y precios, y su ubicación en el mapa.</p></article>
+            <article class="step"><span class="step-n">3</span><h3>Cuenta tu experiencia</h3><p>Crea una cuenta gratis y deja tu opinión para ayudar a otros comensales.</p></article>
+        </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="home-sec faq" id="faq">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <details><summary>¿BOKADO cobra por usar la guía?</summary><p>No. Explorar restaurantes, ver cartas y comentar es gratis para los comensales.</p></details>
+        <details><summary>¿Puedo hacer pedidos o domicilios por BOKADO?</summary><p>No por ahora. BOKADO es una guía: te muestra dónde comer, la carta y las opiniones; el pedido lo haces directamente con el restaurante.</p></details>
+        <details><summary>¿De dónde salen las calificaciones?</summary><p>Las estrellas de Google Maps son de Google y se muestran como referencia. Las opiniones que ves en cada restaurante son de usuarios de BOKADO.</p></details>
+        <details><summary>¿Cómo hago para que mi restaurante aparezca?</summary><p>Escríbenos desde <a href="paginas/hablemos.html">Hablemos</a> con el nombre, la dirección y la carta de tu negocio. Agregarlo es gratis.</p></details>
+        <details><summary>¿Cómo hago publicidad con BOKADO?</summary><p>Con una cuenta Premium puedes publicar promociones justo debajo del hero del inicio y en tu categoría. Pídela desde <a href="paginas/hablemos.html">Hablemos</a> o por nuestras redes.</p></details>
+        <details><summary>¿Cómo borro mi cuenta o mis datos?</summary><p>Escríbenos desde <a href="paginas/hablemos.html">Hablemos</a> con el correo de tu cuenta. Más detalles en la <a href="paginas/privacidad.html">Política de Privacidad</a>.</p></details>
+    </section>
+
+    <!-- Para restaurantes -->
+    <section class="home-sec cta-band" id="aliados">
+        <div>
+            <h2>¿Tienes un restaurante en Yopal?</h2>
+            <p>Súmate a BOKADO: muestra tu carta, recibe opiniones y llega a quienes buscan dónde comer. Con Premium, anuncia tus promociones en el inicio.</p>
+        </div>
+        <div class="cta-btns">
+            <a class="acc-btn" href="paginas/hablemos.html">Quiero aparecer en BOKADO</a>
+            <a class="acc-btn alt" href="#" id="ctaPremium">Acceso Premium</a>
+            <a class="acc-btn alt" href="paginas/nosotros.html#redes">Síguenos en redes</a>
+        </div>
+    </section>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/core/ruta.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/datos/restaurantes.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/paginas/home.js"></script>
+    <script src="js/paginas/hero.js"></script>
+    <script src="js/paginas/promos.js"></script>
+    <script src="js/core/app.js"></script>
+    <script src="js/core/site.js"></script>
+</body>
+</html>
